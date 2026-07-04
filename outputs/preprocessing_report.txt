@@ -1,0 +1,12 @@
+PREPROCESSING REPORT
+==================================================
+
+Raw data shape       : (33300, 26)
+After outlier removal: (31871, 26)
+Feature columns      : 29
+Features             : ['pm25', 'pm10', 'no2', 'so2', 'co', 'o3', 'aqi', 'temp_c', 'humidity', 'wind_speed', 'pressure_hpa', 'poll_load_idx', 'temp_hum_idx', 'pm25_lag1', 'pm25_lag2', 'aqi_lag1', 'season_dry', 'month_sin', 'month_cos', 'state_enc', 'city_enc', 'zone_Federal Capital Territory', 'zone_North Central', 'zone_North East', 'zone_North West', 'zone_South East', 'zone_South South', 'zone_South West', 'aqi_cat']
+
+Class distribution (full dataset):
+  Low      (0): 10.5%
+  Moderate (1): 78.7%
+  High     (2): 10.8%

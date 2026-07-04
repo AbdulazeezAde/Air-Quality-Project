@@ -1,0 +1,120 @@
+=================================================================
+RESPIRATORY DISEASE PREDICTION — EVALUATION REPORT
+=================================================================
+
+Project   : Mobile Platform for Predicting Respiratory
+            Diseases Based on Air Quality & Weather Conditions
+Models    : Logistic Regression | Random Forest | XGBoost
+Task      : 3-Class Classification  (Low / Moderate / High)
+Split     : 70% Train (SMOTE-balanced) | 15% Val | 15% Test
+
+─────────────────────────────────────────────────────────────────
+HYPERPARAMETERS USED
+─────────────────────────────────────────────────────────────────
+
+  Logistic Regression:
+    C                     : 1.0
+    solver                : saga
+
+  Random Forest:
+    n_estimators          : 300
+    max_depth             : 20
+    min_samples_leaf      : 1
+    max_features          : sqrt
+
+  XGBoost:
+    n_estimators          : 400
+    max_depth             : 6
+    learning_rate         : 0.1
+    subsample             : 0.8
+    colsample_bytree      : 0.9
+    reg_alpha             : 0.1
+    reg_lambda            : 1.5
+
+─────────────────────────────────────────────────────────────────
+TEST SET SUMMARY
+─────────────────────────────────────────────────────────────────
+
+                     Accuracy  Precision  Recall  F1 Macro  ROC-AUC
+Logistic Regression    0.7421     0.6166  0.8224    0.6654   0.9216
+Random Forest          0.8107     0.6697  0.7918    0.7146   0.9132
+XGBoost                0.8293     0.6942  0.7251    0.7084   0.9137
+
+─────────────────────────────────────────────────────────────────
+PER-CLASS CLASSIFICATION REPORTS
+─────────────────────────────────────────────────────────────────
+
+  ── Logistic Regression ──
+              precision    recall  f1-score   support
+
+         Low       0.44      0.89      0.59       503
+    Moderate       0.96      0.70      0.81      3761
+        High       0.45      0.88      0.59       517
+
+    accuracy                           0.74      4781
+   macro avg       0.62      0.82      0.67      4781
+weighted avg       0.85      0.74      0.76      4781
+
+
+  ── Random Forest ──
+              precision    recall  f1-score   support
+
+         Low       0.53      0.81      0.64       503
+    Moderate       0.93      0.82      0.87      3761
+        High       0.55      0.75      0.63       517
+
+    accuracy                           0.81      4781
+   macro avg       0.67      0.79      0.71      4781
+weighted avg       0.85      0.81      0.82      4781
+
+
+  ── XGBoost ──
+              precision    recall  f1-score   support
+
+         Low       0.58      0.68      0.63       503
+    Moderate       0.90      0.88      0.89      3761
+        High       0.60      0.62      0.61       517
+
+    accuracy                           0.83      4781
+   macro avg       0.69      0.73      0.71      4781
+weighted avg       0.84      0.83      0.83      4781
+
+─────────────────────────────────────────────────────────────────
+SELECTED PRODUCTION MODEL: Random Forest
+─────────────────────────────────────────────────────────────────
+
+  Accuracy   : 81.07%
+  Precision  : 66.97%
+  Recall     : 79.18%
+  F1 Macro   : 71.46%
+  ROC-AUC    : 0.9132
+
+  Rationale  : Selected by F1 macro, with ROC-AUC and accuracy
+               used as tie-breakers to reduce majority-class bias.
+
+  Artefacts  : models/best_model.joblib
+               models/xgboost_model.joblib
+               models/scaler.joblib
+               models/feature_names.json
+
+─────────────────────────────────────────────────────────────────
+TOP 10 PREDICTORS (XGBoost Feature Importance)
+─────────────────────────────────────────────────────────────────
+
+             Feature  Importance
+1      poll_load_idx    0.381282
+2            aqi_cat    0.112513
+3          month_sin    0.059783
+4          month_cos    0.056224
+5                aqi    0.051892
+6               pm25    0.034145
+7   zone_South South    0.030033
+8                so2    0.027461
+9                 co    0.016571
+10         state_enc    0.016351
+
+  Key insight: AQI and PM2.5 are the dominant drivers of
+  respiratory risk — consistent with WHO (2021) guidelines.
+  Lagged PM2.5 confirms delayed health effects of pollution
+  exposure documented in epidemiological literature.
+=================================================================

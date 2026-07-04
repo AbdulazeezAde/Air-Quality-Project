@@ -1,0 +1,5 @@
+,pm25,pm25,aqi,temp_c,humidity
+,mean,std,mean,mean,mean
+season,,,,,
+dry,43.9,4.93,121.24,28.0,65.0
+wet,24.32,4.98,76.32,28.0,65.0

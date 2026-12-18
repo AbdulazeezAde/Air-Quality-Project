@@ -1,3 +1,7 @@
 ./frontend/node_modules
 .env
 /frontend/node_modules
+./air-quality/.env
+./air-quality/node_modules/
+/air-quality/.env
+/air-quality/node_modules/
